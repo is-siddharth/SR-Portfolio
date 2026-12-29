@@ -65,11 +65,11 @@ export const PROFILE = {
   cvPath: withBasePath("/Siddharth-Rana-CV-2026.pdf"),
   portfolioPdfPath: withBasePath("/Siddharth-Rana-Portfolio-2026.pdf"),
   heroSummary:
-    "A book of engineering, analytical systems, operational discipline, and scientific authorship — turn the pages to read through each chapter.",
+    "Engineering, analytics, operations, and scientific writing. Turn the pages to explore each chapter.",
   aboutParagraphs: [
     "I am a Computer Science and Engineering graduate (B.Tech., 2025) working at the intersection of AI/Machine Learning, Data Analytics, and Technical Operations. I enjoy turning messy datasets and ambiguous problems into structured, decision-ready systems.",
     "Beyond building Python, SQL, Power BI, and RAG applications, I spent over a year at SciAstra coordinating 20+ stakeholders across academic publishing, standardizing LaTeX workflows, and producing 100+ scientific illustrations and technical diagrams.",
-    "I am also a published author and researcher — driven by a passion for astrophysics, cosmology, quantum computing, and theoretical physics — with a book, an Elsevier book chapter, and peer-reviewed papers.",
+    "I am also a published author and researcher focused on astrophysics, cosmology, quantum computing, and theoretical physics, with a book, an Elsevier book chapter, and peer-reviewed papers.",
   ],
   quickMetrics: [
     { value: "20,000+", label: "Records analyzed" },
@@ -184,7 +184,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: "On-site",
     period: "October 2024 – March 2026",
     responsibilities:
-      "Managed academic content production across textbooks, mock books, online test series, question banks, DPPs, practice sheets, presentations, and partner learning resources — coordinating deliverables, timelines, and multiple concurrent publishing initiatives.",
+      "Managed academic content production across textbooks, mock books, online test series, question banks, DPPs, practice sheets, presentations, and partner learning resources, coordinating deliverables, timelines, and multiple concurrent publishing initiatives.",
     contributions:
       "Coordinated 20+ stakeholders across subject matter experts, faculty, operations, support, and production teams. Standardized LaTeX-based documentation and publishing workflows, and created 100+ scientific illustrations and technical diagrams.",
     keyLearning:

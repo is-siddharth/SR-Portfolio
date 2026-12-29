@@ -26,6 +26,7 @@ import { PROFILE, type Project } from "@/data/portfolio";
 import type { JournalPost } from "@/lib/journal";
 import { playPageTurnSound } from "@/lib/pageSound";
 import { ThemeToggle } from "./ThemeProvider";
+import { SpaceBackdrop } from "./SpaceBackdrop";
 import { EditionGate, type Edition } from "./EditionGate";
 import { ProjectVisual } from "./ProjectVisual";
 import { TechBadge } from "./TechIcon";
@@ -320,7 +321,8 @@ export function BookShell({ journalPosts }: BookShellProps) {
     activeSide === "left" ? currentSpread.leftTitle : currentSpread.rightTitle;
 
   return (
-    <div className="reading-table flex min-h-screen flex-col overflow-hidden">
+    <div className="reading-table relative flex min-h-screen flex-col overflow-hidden">
+      <SpaceBackdrop />
       {/* Quiet Grounded Navigation Bar */}
       <header className="sticky top-0 z-40 border-b border-[var(--nav-border)] bg-[var(--nav-bg)] backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-7">
@@ -464,7 +466,7 @@ export function BookShell({ journalPosts }: BookShellProps) {
       {/* ==================================================================== */}
       {/*                DESKTOP: GROUNDED 3D OPEN BOOK SPREAD                 */}
       {/* ==================================================================== */}
-      <main className="book-camera-stage relative hidden flex-1 items-center justify-center overflow-hidden px-6 py-8 lg:flex">
+      <main className="book-camera-stage relative z-10 hidden flex-1 items-center justify-center overflow-hidden px-6 py-8 lg:flex">
         <motion.div
           animate={cameraTarget}
           transition={{
@@ -678,7 +680,7 @@ export function BookShell({ journalPosts }: BookShellProps) {
       {/* ==================================================================== */}
       {/*           MOBILE / TABLET: CLEAN SINGLE-PAGE ARCHIVAL FOLIO          */}
       {/* ==================================================================== */}
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 py-6 lg:hidden">
+      <main className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 py-6 lg:hidden">
         <div className="hardcover-boards">
           <div className="paper-texture flex min-h-[540px] flex-col justify-between rounded-[3px] bg-[var(--paper)] px-5 py-6 sm:px-8">
             <div className="mb-4 flex items-center justify-between border-b border-border pb-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
@@ -702,7 +704,7 @@ export function BookShell({ journalPosts }: BookShellProps) {
       </main>
 
       {/* Quiet Bottom Reading Controls */}
-      <footer className="border-t border-[var(--nav-border)] bg-[var(--nav-bg)] px-4 py-3 backdrop-blur-md">
+      <footer className="relative z-20 border-t border-[var(--nav-border)] bg-[var(--nav-bg)] px-4 py-3 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4">
           <button
             type="button"
@@ -741,7 +743,7 @@ export function BookShell({ journalPosts }: BookShellProps) {
               {currentSpread.chapterLabel} · p. {activeFolio}
               <span className="hidden md:inline">
                 {" "}
-                — click opposite page or use ← / →
+                · Click opposite page or use ← / →
               </span>
             </div>
           </div>

@@ -7,9 +7,12 @@
 /* Default ("Reading Room"): Deep forest-earth desk, archival cream paper */
 :root,
 [data-theme="dark"] {
-  --desk: #202520;
-  --desk-lamp: rgba(246, 232, 206, 0.085);
-  --desk-vignette: rgba(10, 12, 10, 0.56);
+  --desk: #090c12;
+  --desk-lamp: rgba(208, 200, 188, 0.055);
+  --desk-vignette: rgba(3, 5, 9, 0.72);
+  --space-atmo-a: rgba(34, 48, 72, 0.24);
+  --space-atmo-b: rgba(46, 38, 34, 0.2);
+  --book-ambient-glow: rgba(228, 214, 192, 0.09);
   --board-color: #2f2822; /* Linen-bound dark walnut book cover */
   --board-edge: #463c33;
   --paper: #faf8f4;
@@ -29,16 +32,16 @@
   --accent-contrast: #faf8f4;
   --secondary: #334536; /* Forest earth */
   --secondary-soft: #e8ede7;
-  --nav-bg: rgba(28, 32, 28, 0.9);
+  --nav-bg: rgba(11, 14, 21, 0.74);
   --nav-fg: #f4efe6;
-  --nav-muted: #bfb8aa;
-  --nav-border: rgba(244, 239, 230, 0.12);
+  --nav-muted: #b4b2ac;
+  --nav-border: rgba(244, 239, 230, 0.11);
   --spine-shadow: rgba(24, 19, 14, 0.24);
   --spine-valley: rgba(24, 19, 14, 0.14);
   --book-contact-shadow:
-    0 28px 54px -22px rgba(0, 0, 0, 0.62),
-    0 10px 20px -12px rgba(0, 0, 0, 0.48),
-    0 2px 4px rgba(0, 0, 0, 0.32);
+    0 34px 72px -24px rgba(0, 0, 0, 0.78),
+    0 0 64px -18px var(--book-ambient-glow),
+    0 0 18px -6px rgba(240, 232, 218, 0.08);
 }
 
 /* Alternate ("Daylight Linen"): Warm stone linen desk, archival cream paper */
@@ -46,6 +49,9 @@
   --desk: #e3dcd0;
   --desk-lamp: rgba(255, 250, 240, 0.45);
   --desk-vignette: rgba(88, 76, 62, 0.16);
+  --space-atmo-a: rgba(139, 58, 43, 0.04);
+  --space-atmo-b: rgba(51, 69, 54, 0.05);
+  --book-ambient-glow: rgba(120, 102, 82, 0.08);
   --board-color: #3f3831;
   --board-edge: #574e44;
   --paper: #fcfaf6;
@@ -127,7 +133,27 @@ body {
   perspective-origin: 50% 42%;
 }
 
-/* Physical hardcover linen boards sitting firmly on the table */
+/* Subtle atmospheric washes for cinematic deep space */
+.space-atmosphere-a {
+  background: var(--space-atmo-a);
+}
+
+.space-atmosphere-b {
+  background: var(--space-atmo-b);
+}
+
+/* Barely perceptible gentle float in deep space */
+@keyframes bookGentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Physical hardcover linen boards gently hovering in deep space */
 .hardcover-boards {
   background-color: var(--board-color);
   border: 1px solid var(--board-edge);
@@ -136,6 +162,28 @@ body {
   box-shadow: var(--book-contact-shadow);
   transform-style: preserve-3d;
   position: relative;
+  animation: bookGentleFloat 11s ease-in-out infinite;
+}
+
+.hardcover-boards::before {
+  content: "";
+  position: absolute;
+  inset: -26px;
+  border-radius: 28px;
+  background: radial-gradient(
+    ellipse 62% 54% at 50% 50%,
+    var(--book-ambient-glow),
+    transparent 74%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hardcover-boards {
+    animation: none;
+  }
 }
 
 /* Subtle matte paper grain */

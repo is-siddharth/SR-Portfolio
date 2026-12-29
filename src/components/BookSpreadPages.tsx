@@ -340,7 +340,7 @@ export function buildRecruiterSpreads(opts: {
         </div>
       ),
       right: (
-        <div className="flex h-full flex-col justify-between py-2">
+        <div className="flex h-full flex-col justify-between py-1">
           <div className="flex items-center justify-between">
             <PageKicker tone="earth">Plate 01 · Portrait</PageKicker>
             <span className="font-mono text-[10px] text-subtle">
@@ -348,29 +348,29 @@ export function buildRecruiterSpreads(opts: {
             </span>
           </div>
 
-          <div className="my-4 overflow-hidden rounded-[3px] border border-border-strong bg-surface p-2">
-            <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[2px] border border-border bg-[#e8e1d5]">
+          <div className="mx-auto my-3 w-full max-w-[248px] overflow-hidden rounded-[3px] border border-border-strong bg-surface p-1.5">
+            <div className="relative aspect-[2/3] w-full overflow-hidden rounded-[2px] border border-border bg-[#e8e1d5]">
               <Image
                 src={withBasePath("/images/sr-technical.png")}
-                alt="Siddharth Rana — Technical Edition portrait"
+                alt="Siddharth Rana, Technical Edition portrait"
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 480px"
+                sizes="(max-width: 1024px) 100vw, 248px"
                 className="object-cover object-top"
               />
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2.5 text-center">
             <div>
-              <h1 className="font-serif text-4xl leading-none text-foreground">
+              <h1 className="font-serif text-3xl leading-none text-foreground">
                 Siddharth <span className="italic">Rana</span>
               </h1>
-              <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+              <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">
                 {PROFILE.tagline}
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2 pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-0.5">
               <a
                 href={PROFILE.cvPath}
                 download
@@ -851,7 +851,7 @@ export function buildReaderSpreads(opts: {
         </div>
       ),
       right: (
-        <div className="flex h-full flex-col justify-between py-2">
+        <div className="flex h-full flex-col justify-between py-1">
           <div className="flex items-center justify-between">
             <PageKicker tone="rust">Plate 01 · Speaking</PageKicker>
             <span className="font-mono text-[10px] text-subtle">
@@ -859,25 +859,25 @@ export function buildReaderSpreads(opts: {
             </span>
           </div>
 
-          <div className="my-4 overflow-hidden rounded-[3px] border border-border-strong bg-surface p-2">
-            <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[2px] border border-border bg-[#e8e1d5]">
+          <div className="mx-auto my-3 w-full max-w-[380px] overflow-hidden rounded-[3px] border border-border-strong bg-surface p-1.5">
+            <div className="relative aspect-[1043/906] w-full overflow-hidden rounded-[2px] border border-border bg-[#e8e1d5]">
               <Image
                 src={withBasePath("/images/sr-general.jpg")}
-                alt="Siddharth Rana — Reader's Edition portrait"
+                alt="Siddharth Rana, Reader's Edition portrait"
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 480px"
-                className="object-cover object-[72%_24%]"
+                sizes="(max-width: 1024px) 100vw, 380px"
+                className="object-cover object-center"
               />
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             <div>
-              <h1 className="font-serif text-4xl leading-none text-foreground">
+              <h1 className="font-serif text-3xl leading-none text-foreground">
                 Siddharth <span className="italic">Rana</span>
               </h1>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted">
+              <p className="mt-1 text-xs leading-relaxed text-muted">
                 Stories, philosophies, my finished 2nd book{" "}
                 <em className="text-foreground">Almost Real</em>, and a live
                 notebook of ideas.
@@ -956,7 +956,7 @@ export function buildReaderSpreads(opts: {
               {
                 year: "2022",
                 title: "First Research Article",
-                text: "Published The True Side of Time Travel in NeuroQuantology — turning raw ideas into formal inquiry.",
+                text: "Published The True Side of Time Travel in NeuroQuantology, turning raw ideas into formal inquiry.",
               },
               {
                 year: "2024",
@@ -966,7 +966,7 @@ export function buildReaderSpreads(opts: {
               {
                 year: "2025–26",
                 title: "AI Systems & Book #2",
-                text: "Completed my 2nd book manuscript — Almost Real: When Mind Questions Itself — awaiting publication.",
+                text: "Completed my second book manuscript, Almost Real: When Mind Questions Itself, now awaiting publication.",
               },
             ].map((step) => (
               <div
@@ -1076,7 +1076,7 @@ export function buildReaderSpreads(opts: {
             </p>
             <p className="mt-3 text-xs leading-relaxed text-muted">
               Where my first book looked outward at spacetime and theoretical
-              time travel, <em>Almost Real</em> turns inward — examining
+              time travel, <em>Almost Real</em> turns inward, examining
               perception, doubt, and the quiet moments when the mind begins to
               question its own reality.
             </p>

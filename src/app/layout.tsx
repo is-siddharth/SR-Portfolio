@@ -26,9 +26,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "To Become — Siddharth Rana",
+  title: "To Become | Siddharth Rana",
   description:
-    "The personal monograph, writing platform, and technical portfolio of Siddharth Rana — presented as a grounded physical book.",
+    "The personal monograph, writing platform, and technical portfolio of Siddharth Rana, presented as a physical book.",
   authors: [{ name: "Siddharth Rana" }],
 };
 

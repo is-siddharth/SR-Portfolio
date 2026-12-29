@@ -4,10 +4,10 @@ date: "2026-12-20"
 category: "Book Update"
 excerpt: "The manuscript for Almost Real: When Mind Questions Itself is complete and awaiting publication. Here is what sparked it."
 image: "/images/cover-plate.jpg"
-imageCaption: "Working visual motif — perception, loops & inquiry"
+imageCaption: "Working visual motif: perception, loops & inquiry"
 ---
 
-After months of writing, revising, and second-guessing every chapter, the manuscript for my second book — **Almost Real: When Mind Questions Itself** — is finally finished and waiting to step into the world.
+After months of writing, revising, and second-guessing every chapter, the manuscript for my second book, **Almost Real: When Mind Questions Itself**, is finished and waiting to step into the world.
 
 If my first book (*How to Explain Time Travel to Your Grandkids?*) was about bending our curiosity outward toward spacetime, **Almost Real** turns the lens inward.
 

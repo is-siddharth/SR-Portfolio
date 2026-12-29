@@ -7,12 +7,13 @@ interface Star {
   x: number;
   y: number;
   radius: number;
-  alpha: number;
+  depth: number;
+  baseAlpha: number;
   twinkleSpeed: number;
   twinklePhase: number;
   driftX: number;
   driftY: number;
-  hue: string;
+  color: string;
 }
 
 export function SpaceBackdrop() {
@@ -29,39 +30,55 @@ export function SpaceBackdrop() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    let animationId = 0;
+    let rafId = 0;
     let width = 0;
     let height = 0;
     let stars: Star[] = [];
 
     const buildStars = () => {
-      const count = Math.min(180, Math.max(85, Math.floor((width * height) / 10500)));
-      const darkPalette = [
-        "rgba(244, 238, 224,",
-        "rgba(216, 226, 248,",
-        "rgba(232, 198, 148,",
-      ];
-      const lightPalette = [
-        "rgba(139, 98, 52,",
-        "rgba(96, 86, 74,",
-        "rgba(46, 89, 77,",
-      ];
-      const palette = theme === "dark" ? darkPalette : lightPalette;
+      // Sparse, refined distribution scaled gently for mobile performance
+      const density = width < 768 ? 16000 : 12500;
+      const count = Math.min(145, Math.max(52, Math.floor((width * height) / density)));
 
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: Math.random() * 1.35 + 0.35,
-        alpha:
+      const darkColors = [
+        "rgba(232, 236, 245,", // faint cool starlight
+        "rgba(244, 240, 232,", // soft warm white
+        "rgba(202, 214, 235,", // distant blue-white
+        "rgba(234, 216, 192,", // subtle warm amber dust
+      ];
+      const lightColors = [
+        "rgba(120, 108, 92,",
+        "rgba(143, 62, 40,",
+      ];
+      const palette = theme === "dark" ? darkColors : lightColors;
+
+      stars = Array.from({ length: count }, () => {
+        // Weighted toward tiny distant stars
+        const roll = Math.random();
+        const depth = roll < 0.65 ? 0.35 : roll < 0.9 ? 0.65 : 1.0;
+        const radius = depth === 0.35 ? 0.45 + Math.random() * 0.35 : depth === 0.65 ? 0.75 + Math.random() * 0.4 : 1.05 + Math.random() * 0.4;
+        const baseAlpha =
           theme === "dark"
-            ? Math.random() * 0.55 + 0.12
-            : Math.random() * 0.22 + 0.05,
-        twinkleSpeed: Math.random() * 0.012 + 0.004,
-        twinklePhase: Math.random() * Math.PI * 2,
-        driftX: (Math.random() - 0.5) * 0.06,
-        driftY: (Math.random() - 0.5) * 0.04,
-        hue: palette[Math.floor(Math.random() * palette.length)],
-      }));
+            ? depth === 0.35
+              ? 0.14 + Math.random() * 0.18
+              : depth === 0.65
+              ? 0.24 + Math.random() * 0.22
+              : 0.38 + Math.random() * 0.26
+            : 0.08 + Math.random() * 0.1;
+
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius,
+          depth,
+          baseAlpha,
+          twinkleSpeed: 0.0025 + Math.random() * 0.0055,
+          twinklePhase: Math.random() * Math.PI * 2,
+          driftX: (Math.random() - 0.5) * 0.025 * depth,
+          driftY: (Math.random() - 0.5) * 0.018 * depth,
+          color: palette[Math.floor(Math.random() * palette.length)],
+        };
+      });
     };
 
     const resize = () => {
@@ -92,26 +109,26 @@ export function SpaceBackdrop() {
 
         const twinkle = prefersReducedMotion
           ? 1
-          : 0.65 + 0.35 * Math.sin(t * star.twinkleSpeed * 60 + star.twinklePhase);
-        const a = star.alpha * twinkle;
+          : 0.72 + 0.28 * Math.sin(t * star.twinkleSpeed * 60 + star.twinklePhase);
+        const alpha = star.baseAlpha * twinkle;
 
-        // Soft glow halo for larger stars
-        if (star.radius > 1.05 && theme === "dark") {
+        // Very faint soft halo only on nearest stars in dark mode
+        if (star.depth === 1.0 && theme === "dark") {
           ctx.beginPath();
-          ctx.arc(star.x, star.y, star.radius * 3.1, 0, Math.PI * 2);
-          ctx.fillStyle = `${star.hue}${(a * 0.16).toFixed(3)})`;
+          ctx.arc(star.x, star.y, star.radius * 3.4, 0, Math.PI * 2);
+          ctx.fillStyle = `${star.color}${(alpha * 0.11).toFixed(3)})`;
           ctx.fill();
         }
 
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `${star.hue}${a.toFixed(3)})`;
+        ctx.fillStyle = `${star.color}${alpha.toFixed(3)})`;
         ctx.fill();
       }
 
       if (!prefersReducedMotion) {
         t += 0.016;
-        animationId = window.requestAnimationFrame(render);
+        rafId = window.requestAnimationFrame(render);
       }
     };
 
@@ -120,7 +137,7 @@ export function SpaceBackdrop() {
     window.addEventListener("resize", resize);
 
     return () => {
-      window.cancelAnimationFrame(animationId);
+      window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
     };
   }, [theme]);
@@ -130,11 +147,11 @@ export function SpaceBackdrop() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Distant minimalist nebula washes */}
-      <div className="nebula-orb-a absolute -top-40 left-[12%] h-[520px] w-[520px] rounded-full blur-[130px]" />
-      <div className="nebula-orb-b absolute -right-32 bottom-[-120px] h-[560px] w-[560px] rounded-full blur-[140px]" />
+      {/* Subtle cinematic atmospheric depth — blue-black & charcoal */}
+      <div className="space-atmosphere-a absolute -top-[18%] left-[8%] h-[58vw] max-h-[680px] w-[58vw] max-w-[680px] rounded-full blur-[130px]" />
+      <div className="space-atmosphere-b absolute -right-[10%] -bottom-[18%] h-[52vw] max-h-[620px] w-[52vw] max-w-[620px] rounded-full blur-[140px]" />
 
-      {/* Subtle faint celestial starfield */}
+      {/* Sparse distant starfield */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
     </div>
   );

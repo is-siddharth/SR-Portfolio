@@ -6,6 +6,7 @@ import { ArrowRight, BookOpen, Briefcase } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { withBasePath } from "@/lib/assetPath";
 import { ThemeToggle } from "./ThemeProvider";
+import { SpaceBackdrop } from "./SpaceBackdrop";
 
 export type Edition = "recruiter" | "reader";
 
@@ -17,9 +18,10 @@ export function EditionGate({ onSelect }: EditionGateProps) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="reading-table flex min-h-screen flex-col justify-between px-4 py-6 sm:px-8 sm:py-8">
+    <div className="reading-table relative flex min-h-screen flex-col justify-between overflow-hidden px-4 py-6 sm:px-8 sm:py-8">
+      <SpaceBackdrop />
       {/* Grounded top header */}
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between">
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[var(--nav-border)] bg-black/10 font-serif text-sm font-medium text-[var(--nav-fg)]">
             {PROFILE.initials}
@@ -41,7 +43,7 @@ export function EditionGate({ onSelect }: EditionGateProps) {
         initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto my-8 w-full max-w-4xl"
+        className="relative z-10 mx-auto my-8 w-full max-w-4xl"
       >
         <div className="hardcover-boards">
           <div className="paper-texture rounded-[3px] bg-[var(--paper)] px-6 py-8 sm:px-11 sm:py-10">
@@ -53,8 +55,8 @@ export function EditionGate({ onSelect }: EditionGateProps) {
                 Choose your <span className="italic">edition</span>
               </h1>
               <p className="mx-auto mt-2.5 max-w-lg text-sm leading-relaxed text-muted">
-                This volume opens in two ways. Select the path that suits you —
-                you can switch editions anytime from the top bar.
+                This volume opens in two ways. Choose the path that suits you.
+                You can switch editions anytime from the top bar.
               </p>
             </div>
 
@@ -65,15 +67,17 @@ export function EditionGate({ onSelect }: EditionGateProps) {
                 onClick={() => onSelect("recruiter")}
                 className="group flex flex-col overflow-hidden rounded-[4px] border border-border-strong bg-surface text-left transition-colors hover:border-secondary hover:bg-surface-hover cursor-pointer"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-[#e8e1d5]">
-                  <Image
-                    src={withBasePath("/images/sr-technical.png")}
-                    alt="Siddharth Rana — Technical Edition portrait"
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 100vw, 420px"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
+                <div className="flex h-[270px] w-full items-center justify-center overflow-hidden border-b border-border bg-[#e6dfd3] p-3 sm:h-[300px]">
+                  <div className="relative h-full w-full overflow-hidden rounded-[2px]">
+                    <Image
+                      src={withBasePath("/images/sr-technical.png")}
+                      alt="Siddharth Rana, Technical Edition portrait"
+                      fill
+                      priority
+                      sizes="(max-width: 640px) 100vw, 420px"
+                      className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  </div>
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
@@ -102,15 +106,17 @@ export function EditionGate({ onSelect }: EditionGateProps) {
                 onClick={() => onSelect("reader")}
                 className="group flex flex-col overflow-hidden rounded-[4px] border border-border-strong bg-surface text-left transition-colors hover:border-accent hover:bg-surface-hover cursor-pointer"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-[#e8e1d5]">
-                  <Image
-                    src={withBasePath("/images/sr-general.jpg")}
-                    alt="Siddharth Rana — Reader's Edition portrait"
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 100vw, 420px"
-                    className="object-cover object-[72%_24%] transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
+                <div className="flex h-[270px] w-full items-center justify-center overflow-hidden border-b border-border bg-[#e6dfd3] p-3 sm:h-[300px]">
+                  <div className="relative h-full w-full overflow-hidden rounded-[2px]">
+                    <Image
+                      src={withBasePath("/images/sr-general.jpg")}
+                      alt="Siddharth Rana, Reader's Edition portrait"
+                      fill
+                      priority
+                      sizes="(max-width: 640px) 100vw, 420px"
+                      className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  </div>
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
@@ -138,7 +144,7 @@ export function EditionGate({ onSelect }: EditionGateProps) {
       </motion.main>
 
       {/* Quiet footer */}
-      <div className="mx-auto w-full max-w-5xl text-center font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--nav-muted)]">
+      <div className="relative z-10 mx-auto w-full max-w-5xl text-center font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--nav-muted)]">
         {PROFILE.location} · Author · AI / ML · Data Analytics
       </div>
     </div>
