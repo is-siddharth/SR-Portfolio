@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# To Become
 
-## Getting Started
+### A personal space. An evolving story. A work in progress.
 
-First, run the development server:
+**To Become** is my attempt to bring different parts of who I am into one place.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+I write, build, explore ideas, work with technology, and keep questioning what I can create next. This website is a record of that process. Not just what I have done, but what I am learning, making, and working towards.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Think of it as a book that is still being written. You can explore it in your own order.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## The Chapters
 
-## Learn More
+| Chapter | What's inside |
+|:--|:--|
+| 📖 **The Personal Journey** | My story, experiences, interests, and the things that have shaped my perspective. |
+| ✍️ **The Writing Desk** | Essays, reflections, ideas, research, and published writing. |
+| 💻 **The Technical Journey** | Programming, data, AI/ML, experiments, and projects built along the way. |
+| 🚀 **The Work** | Selected projects, professional experience, skills, and things I have contributed to. |
 
-To learn more about Next.js, take a look at the following resources:
+## A Little About Me
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+I'm Siddharth Rana.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+An author, a curious mind, and someone who enjoys turning ideas into something tangible.
 
-## Deploy on Vercel
+I have always been interested in understanding how things work, why people think the way they do, and how an idea can become something real. Sometimes that takes the form of a book. Sometimes a piece of code, a project, or an experiment.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+I don't see learning and creating as separate pursuits. They are both part of the same journey.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## From the Writing Desk
+
+📚 **Books**
+
+- *How to Explain Time Travel to Your Grandkids?* — Published.
+- *Almost Real: When Mind Questions Itself* — Awaiting publication.
+
+More writing, ideas, and explorations will find their place here over time.
+
+## Built With
+
+A little technology behind the chapters.
+
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white)
+![Markdown](https://img.shields.io/badge/Markdown-000000?style=flat-square&logo=markdown&logoColor=white)
+
+- **Frontend:** React, TypeScript, CSS
+- **Build Tool:** Vite
+- **Navigation:** React Router
+- **Writing:** Markdown-based content
+- **Design Direction:** Editorial, book-inspired, and photography-led
+
+## Find Me Elsewhere
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](YOUR_LINKEDIN_URL)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](YOUR_GITHUB_URL)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](YOUR_YOUTUBE_URL)
+
+---
+
+*There is always another chapter, another question, another thing to build.*
+
+**This is To Become.**
