@@ -37,6 +37,7 @@ import {
   type Project,
 } from "@/data/portfolio";
 import { GithubIcon, LinkedinIcon } from "./Icons";
+import { withBasePath } from "@/lib/assetPath";
 import { ProjectVisual } from "./ProjectVisual";
 import { TechBadge, TechIconChip } from "./TechIcon";
 
@@ -158,22 +159,32 @@ export function CoverPage({ goTo, edition = "recruiter" }: ChapterNavProps) {
         </div>
       </div>
 
-      {/* Right column — Framed Editorial Artwork Plate */}
+      {/* Right column — Framed Personal Snapshot Portrait Plate */}
       <div className="flex flex-col items-center lg:col-span-5">
-        <div className="relative w-full max-w-[390px] overflow-hidden rounded-2xl border border-border-strong bg-surface p-2.5 shadow-lg">
-          <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-border bg-[#f5efe4]">
+        <div className="relative w-full max-w-[360px] overflow-hidden rounded-2xl border border-border-strong bg-surface p-2.5 shadow-xl">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-border bg-desk/50">
             <Image
-              src="/images/cover-plate.jpg"
-              alt="Minimalist editorial illustration combining celestial orbits and geometric data nodes"
+              src={withBasePath(
+                isReader ? "/images/sr-general.jpg" : "/images/sr-technical.png"
+              )}
+              alt={
+                isReader
+                  ? "Siddharth Rana — Reader's Edition Portrait"
+                  : "Siddharth Rana — Technical Edition Portrait"
+              }
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 390px"
-              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 360px"
+              className={`object-cover ${
+                isReader ? "object-[72%_24%]" : "object-top"
+              }`}
             />
           </div>
           <div className="flex items-center justify-between px-2 pt-2.5 pb-1 font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
             <span>Plate 01</span>
-            <span>Orbits &amp; Systems</span>
+            <span>
+              {isReader ? "Reader's Edition" : "Technical Edition"}
+            </span>
           </div>
         </div>
       </div>

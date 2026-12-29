@@ -17,18 +17,18 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "light",
+  theme: "dark",
   toggleTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     const current =
-      document.documentElement.getAttribute("data-theme") === "dark"
-        ? "dark"
-        : "light";
+      document.documentElement.getAttribute("data-theme") === "light"
+        ? "light"
+        : "dark";
     setTheme(current);
   }, []);
 
@@ -74,7 +74,7 @@ export function ThemeToggle() {
       title={
         theme === "dark" ? "Warm Paper (Light)" : "Midnight Study (Dark)"
       }
-      className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-full border border-border bg-surface/80 text-muted transition-colors hover:border-border-strong hover:text-foreground cursor-pointer"
+      className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[var(--nav-border)] text-[var(--nav-muted)] transition-colors hover:text-[var(--nav-fg)] cursor-pointer"
     >
       {mounted && theme === "dark" ? (
         <Sun className="h-4 w-4 text-accent" />

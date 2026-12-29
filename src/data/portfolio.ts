@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/assetPath";
+
 export interface Project {
   id: string;
   title: string;
@@ -60,8 +62,8 @@ export const PROFILE = {
   phone: "+91-9871221469",
   linkedin: "https://www.linkedin.com/in/siddharth-rana-b32ab3268/",
   github: "https://github.com/is-siddharth",
-  cvPath: "/Siddharth-Rana-CV-2026.pdf",
-  portfolioPdfPath: "/Siddharth-Rana-Portfolio-2026.pdf",
+  cvPath: withBasePath("/Siddharth-Rana-CV-2026.pdf"),
+  portfolioPdfPath: withBasePath("/Siddharth-Rana-Portfolio-2026.pdf"),
   heroSummary:
     "A book of engineering, analytical systems, operational discipline, and scientific authorship — turn the pages to read through each chapter.",
   aboutParagraphs: [

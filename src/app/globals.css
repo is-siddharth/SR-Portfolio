@@ -1,68 +1,85 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/*              LIGHT — "Warm Cotton Press" (Editorial Default)               */
+/*          EARTH, INK & RUST — Grounded Physical Book Design Tokens          */
 /* -------------------------------------------------------------------------- */
+
+/* Default ("Reading Room"): Deep forest-earth desk, archival cream paper */
 :root,
-[data-theme="light"] {
-  --desk: #dcd3c4;
-  --desk-accent: rgba(139, 58, 43, 0.08);
-  --bg: #f7f2e8;
-  --surface: #efe9dc;
-  --surface-hover: #e7dfd0;
-  --border: rgba(34, 26, 18, 0.11);
-  --border-strong: rgba(34, 26, 18, 0.22);
-  --fg: #1d1a16;
-  --fg-muted: #585046;
-  --fg-subtle: #7c7266;
-  --accent: #8b3a2b; /* Bookbinder terracotta oxblood */
-  --accent-soft: rgba(139, 58, 43, 0.1);
-  --accent-contrast: #faf6ee;
-  --secondary: #2e594d; /* Library forest green */
-  --secondary-soft: rgba(46, 89, 77, 0.11);
-  --nav-bg: rgba(247, 242, 232, 0.88);
-  --gutter: rgba(58, 42, 24, 0.14);
-  --page-edge: rgba(255, 252, 245, 0.85);
-  --stack-1: #ede5d6;
-  --stack-2: #e2d8c6;
-  --book-shadow:
-    0 26px 70px -22px rgba(45, 32, 16, 0.34),
-    0 4px 12px rgba(45, 32, 16, 0.08),
-    0 0 0 1px rgba(34, 26, 18, 0.12);
+[data-theme="dark"] {
+  --desk: #202520;
+  --desk-lamp: rgba(246, 232, 206, 0.085);
+  --desk-vignette: rgba(10, 12, 10, 0.56);
+  --board-color: #2f2822; /* Linen-bound dark walnut book cover */
+  --board-edge: #463c33;
+  --paper: #faf8f4;
+  --paper-warm: #f3eee5;
+  --paper-edge: #e2d9c8;
+  --paper-edge-line: #cfc4b1;
+  --surface: #f2ede4;
+  --surface-hover: #ebe4d8;
+  --border: #ddd5c7;
+  --border-strong: #b6ab9a;
+  --fg: #1c1b19;
+  --fg-muted: #4e4a44;
+  --fg-subtle: #6c665d;
+  --accent: #8f3e28; /* Iron-oxide rust */
+  --accent-hover: #732f1d;
+  --accent-soft: #f4ebe7;
+  --accent-contrast: #faf8f4;
+  --secondary: #334536; /* Forest earth */
+  --secondary-soft: #e8ede7;
+  --nav-bg: rgba(28, 32, 28, 0.9);
+  --nav-fg: #f4efe6;
+  --nav-muted: #bfb8aa;
+  --nav-border: rgba(244, 239, 230, 0.12);
+  --spine-shadow: rgba(24, 19, 14, 0.24);
+  --spine-valley: rgba(24, 19, 14, 0.14);
+  --book-contact-shadow:
+    0 28px 54px -22px rgba(0, 0, 0, 0.62),
+    0 10px 20px -12px rgba(0, 0, 0, 0.48),
+    0 2px 4px rgba(0, 0, 0, 0.32);
 }
 
-/* -------------------------------------------------------------------------- */
-/*              DARK — "Midnight Study" (Warm Walnut & Copper)                */
-/* -------------------------------------------------------------------------- */
-[data-theme="dark"] {
-  --desk: #14110f;
-  --desk-accent: rgba(212, 132, 90, 0.09);
-  --bg: #1d1916;
-  --surface: #26211d;
-  --surface-hover: #2f2823;
-  --border: rgba(244, 234, 218, 0.09);
-  --border-strong: rgba(244, 234, 218, 0.18);
-  --fg: #f0e9dd;
-  --fg-muted: #b0a597;
-  --fg-subtle: #827769;
-  --accent: #d88b62; /* Warm burnished terracotta copper */
-  --accent-soft: rgba(216, 139, 98, 0.14);
-  --accent-contrast: #161210;
-  --secondary: #74b5a1; /* Muted sage verdigris */
-  --secondary-soft: rgba(116, 181, 161, 0.14);
-  --nav-bg: rgba(29, 25, 22, 0.88);
-  --gutter: rgba(0, 0, 0, 0.48);
-  --page-edge: rgba(255, 240, 220, 0.05);
-  --stack-1: #241f1b;
-  --stack-2: #191512;
-  --book-shadow:
-    0 32px 90px -20px rgba(0, 0, 0, 0.78),
-    0 0 0 1px rgba(244, 234, 218, 0.08);
+/* Alternate ("Daylight Linen"): Warm stone linen desk, archival cream paper */
+[data-theme="light"] {
+  --desk: #e3dcd0;
+  --desk-lamp: rgba(255, 250, 240, 0.45);
+  --desk-vignette: rgba(88, 76, 62, 0.16);
+  --board-color: #3f3831;
+  --board-edge: #574e44;
+  --paper: #fcfaf6;
+  --paper-warm: #f4efe6;
+  --paper-edge: #e4dbca;
+  --paper-edge-line: #d2c7b3;
+  --surface: #f2ede4;
+  --surface-hover: #ebe4d8;
+  --border: #ddd5c7;
+  --border-strong: #b6ab9a;
+  --fg: #1c1b19;
+  --fg-muted: #4e4a44;
+  --fg-subtle: #6c665d;
+  --accent: #8f3e28;
+  --accent-hover: #732f1d;
+  --accent-soft: #f4ebe7;
+  --accent-contrast: #faf8f4;
+  --secondary: #334536;
+  --secondary-soft: #e8ede7;
+  --nav-bg: rgba(235, 228, 216, 0.9);
+  --nav-fg: #1c1b19;
+  --nav-muted: #5a544b;
+  --nav-border: rgba(28, 27, 25, 0.11);
+  --spine-shadow: rgba(42, 33, 24, 0.18);
+  --spine-valley: rgba(42, 33, 24, 0.1);
+  --book-contact-shadow:
+    0 24px 48px -20px rgba(46, 36, 24, 0.28),
+    0 8px 18px -10px rgba(46, 36, 24, 0.18),
+    0 1px 3px rgba(46, 36, 24, 0.12);
 }
 
 @theme inline {
   --color-desk: var(--desk);
-  --color-background: var(--bg);
+  --color-background: var(--paper);
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
   --color-border: var(--border);
@@ -76,18 +93,18 @@
   --color-secondary: var(--secondary);
   --color-secondary-soft: var(--secondary-soft);
 
-  --font-sans: var(--font-sans-body), system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 }
 
 html,
 body {
   background-color: var(--desk);
   color: var(--fg);
-  font-family: var(--font-sans-body), system-ui, sans-serif;
+  font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
   overflow-x: hidden;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  transition: background-color 0.35s ease;
 }
 
 ::selection {
@@ -95,68 +112,108 @@ body {
   color: var(--accent-contrast);
 }
 
-/* Tactile reading desk with warm ambient vignette */
-.desk-surface {
+/* Grounded reading desk with restrained overhead directional lamp */
+.reading-table {
   background-color: var(--desk);
   background-image:
-    radial-gradient(ellipse 75% 50% at 50% 0%, var(--desk-accent), transparent 70%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+    radial-gradient(ellipse 72% 58% at 48% 36%, var(--desk-lamp), transparent 68%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, transparent 45%, var(--desk-vignette) 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)' opacity='0.038'/%3E%3C/svg%3E");
 }
 
-/* Fine paper grain on the open book spread */
-.book-stage {
-  perspective: 1900px;
+/* Reader's point-of-view camera stage */
+.book-camera-stage {
+  perspective: 2200px;
+  perspective-origin: 50% 42%;
 }
 
-.book-frame {
-  background-color: var(--bg);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.025'/%3E%3C/svg%3E");
-  box-shadow: var(--book-shadow);
+/* Physical hardcover linen boards sitting firmly on the table */
+.hardcover-boards {
+  background-color: var(--board-color);
+  border: 1px solid var(--board-edge);
+  border-radius: 7px;
+  padding: 8px 10px 11px 10px;
+  box-shadow: var(--book-contact-shadow);
+  transform-style: preserve-3d;
   position: relative;
 }
 
-/* Subtle stacked page edges simulating real paper thickness */
-.book-frame::after {
-  content: "";
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: -6px;
-  height: 6px;
-  border-radius: 0 0 10px 10px;
-  background: var(--stack-1);
-  border: 1px solid var(--border);
-  border-top: none;
-  z-index: -1;
+/* Subtle matte paper grain */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.022'/%3E%3C/svg%3E");
 }
 
-.book-frame::before {
-  content: "";
-  position: absolute;
-  left: 26px;
-  right: 26px;
-  bottom: -11px;
-  height: 5px;
-  border-radius: 0 0 10px 10px;
-  background: var(--stack-2);
-  border: 1px solid var(--border);
-  border-top: none;
-  z-index: -2;
+/* Left (verso) page natural curvature & warm gutter dip */
+.page-verso {
+  background:
+    linear-gradient(
+      to left,
+      var(--spine-shadow) 0%,
+      var(--spine-valley) 2.5%,
+      rgba(255, 252, 245, 0.35) 14%,
+      transparent 34%,
+      rgba(42, 33, 24, 0.035) 100%
+    ),
+    linear-gradient(to bottom, var(--paper) 0%, var(--paper-warm) 100%);
+  border-radius: 3px 0 0 3px;
 }
 
-/* Subtle center spine shadow on wide spreads */
-@media (min-width: 1024px) {
-  .book-spine-shadow {
-    background: linear-gradient(
+/* Right (recto) page natural curvature & directional top-left lamp falloff */
+.page-recto {
+  background:
+    linear-gradient(
       to right,
-      transparent 0%,
-      transparent 47.4%,
-      var(--gutter) 50%,
-      var(--page-edge) 50.6%,
-      transparent 53.2%,
-      transparent 100%
-    );
-  }
+      var(--spine-shadow) 0%,
+      var(--spine-valley) 2.5%,
+      rgba(255, 252, 245, 0.4) 13%,
+      transparent 32%,
+      rgba(42, 33, 24, 0.04) 100%
+    ),
+    linear-gradient(to bottom, var(--paper) 0%, var(--paper-warm) 100%);
+  border-radius: 0 3px 3px 0;
+}
+
+/* Subtle stacked page edge striping (fore-edge thickness) */
+.page-stack-left {
+  background: repeating-linear-gradient(
+    to right,
+    var(--paper-edge) 0px,
+    var(--paper-edge) 1px,
+    var(--paper-edge-line) 1px,
+    var(--paper-edge-line) 2px
+  );
+  border-radius: 2px 0 0 2px;
+  border-left: 1px solid var(--paper-edge-line);
+}
+
+.page-stack-right {
+  background: repeating-linear-gradient(
+    to left,
+    var(--paper-edge) 0px,
+    var(--paper-edge) 1px,
+    var(--paper-edge-line) 1px,
+    var(--paper-edge-line) 2px
+  );
+  border-radius: 0 2px 2px 0;
+  border-right: 1px solid var(--paper-edge-line);
+}
+
+/* Central stitched spine crease */
+.spine-seam {
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(28, 22, 16, 0.16) 44%,
+    rgba(28, 22, 16, 0.28) 50%,
+    rgba(255, 252, 245, 0.35) 54%,
+    transparent 100%
+  );
+}
+
+/* Turning leaf faces */
+.leaf-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .book-scroll {
@@ -177,20 +234,8 @@ body {
   border-radius: 9999px;
 }
 
-.toc-leader {
-  flex: 1 1 auto;
-  border-bottom: 1px dotted var(--border-strong);
-  margin: 0 0.75rem;
-  transform: translateY(-4px);
-}
-
-/* Adaptive full-color technology icons for both Light & Dark themes */
-[data-theme="light"] .tech-badge-icon {
+/* Full-color technology icons tuned for archival paper surfaces */
+.tech-badge-icon {
   background-color: var(--tb-bg-light);
   color: var(--tb-fg-light);
-}
-
-[data-theme="dark"] .tech-badge-icon {
-  background-color: var(--tb-bg-dark);
-  color: var(--tb-fg-dark);
 }

@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, BookOpen, Briefcase } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import { withBasePath } from "@/lib/assetPath";
 import { ThemeToggle } from "./ThemeProvider";
 
 export type Edition = "recruiter" | "reader";
@@ -13,146 +14,131 @@ interface EditionGateProps {
 }
 
 export function EditionGate({ onSelect }: EditionGateProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <div className="desk-surface flex min-h-screen flex-col justify-between px-4 py-6 sm:px-8 sm:py-8">
-      {/* Subtle top header */}
+    <div className="reading-table flex min-h-screen flex-col justify-between px-4 py-6 sm:px-8 sm:py-8">
+      {/* Grounded top header */}
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-accent/45 bg-accent-soft font-serif text-sm text-accent">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[var(--nav-border)] bg-black/10 font-serif text-sm font-medium text-[var(--nav-fg)]">
             {PROFILE.initials}
           </span>
-          <span className="font-serif text-xl tracking-tight text-foreground">
-            {PROFILE.name}
+          <span className="font-serif text-xl tracking-tight text-[var(--nav-fg)]">
+            To Become
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-subtle sm:inline">
-            {PROFILE.editionMeta}
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--nav-muted)] sm:inline">
+            {PROFILE.name} · 2026
           </span>
           <ThemeToggle />
         </div>
       </div>
 
-      {/* Centered Book Frontispiece Gate */}
+      {/* Physical linen-bound chooser resting on the table */}
       <motion.main
-        initial={{ opacity: 0, y: 18 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto my-8 w-full max-w-5xl"
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto my-8 w-full max-w-4xl"
       >
-        <div className="book-frame overflow-hidden rounded-3xl px-6 py-9 sm:px-12 sm:py-12">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left artwork vignette */}
-            <div className="flex flex-col items-center lg:col-span-4">
-              <div className="relative w-full max-w-[240px] overflow-hidden rounded-2xl border border-border-strong bg-surface p-2 shadow-md">
-                <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-border bg-[#f5efe4]">
-                  <Image
-                    src="/images/cover-plate.jpg"
-                    alt="Book edition artwork"
-                    fill
-                    priority
-                    sizes="240px"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-              <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-subtle">
-                Two Editions · One Book
+        <div className="hardcover-boards">
+          <div className="paper-texture rounded-[3px] bg-[var(--paper)] px-6 py-8 sm:px-11 sm:py-10">
+            <div className="mb-8 border-b border-border pb-6 text-center">
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent">
+                To Become · Siddharth Rana
+              </p>
+              <h1 className="mt-2 font-serif text-4xl font-normal leading-[1.08] text-foreground sm:text-5xl">
+                Choose your <span className="italic">edition</span>
+              </h1>
+              <p className="mx-auto mt-2.5 max-w-lg text-sm leading-relaxed text-muted">
+                This volume opens in two ways. Select the path that suits you —
+                you can switch editions anytime from the top bar.
               </p>
             </div>
 
-            {/* Right prompt & two choices */}
-            <div className="space-y-6 lg:col-span-8">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
-                  Before You Open the Cover
-                </p>
-                <h1 className="mt-2 font-serif text-4xl leading-[1.06] text-foreground sm:text-5xl">
-                  How would you like to{" "}
-                  <span className="italic text-accent">read</span> this book?
-                </h1>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
-                  This monograph has two curated paths. Choose the edition that
-                  matches what you came looking for — you can switch editions
-                  anytime from the top bar.
-                </p>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                {/* Recruiter Edition */}
-                <button
-                  type="button"
-                  onClick={() => onSelect("recruiter")}
-                  className="group flex flex-col justify-between rounded-2xl border border-border-strong bg-surface p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-secondary hover:bg-surface-hover cursor-pointer"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-secondary-soft text-secondary">
-                        <Briefcase className="h-5 w-5" />
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-secondary">
-                        Edition I
-                      </span>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {/* Technical / Recruiter Edition */}
+              <button
+                type="button"
+                onClick={() => onSelect("recruiter")}
+                className="group flex flex-col overflow-hidden rounded-[4px] border border-border-strong bg-surface text-left transition-colors hover:border-secondary hover:bg-surface-hover cursor-pointer"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-[#e8e1d5]">
+                  <Image
+                    src={withBasePath("/images/sr-technical.png")}
+                    alt="Siddharth Rana — Technical Edition portrait"
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 100vw, 420px"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <div className="mb-2 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-secondary">
+                      <Briefcase className="h-3 w-3" />
+                      Technical Edition
                     </div>
+                    <h2 className="font-serif text-2xl text-foreground">
+                      I&apos;m a Recruiter
+                    </h2>
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                      AI / ML &amp; analytics projects, SciAstra operations,
+                      peer-reviewed papers, technical stack, and CV.
+                    </p>
+                  </div>
+                  <div className="mt-4 flex items-center justify-between border-t border-border pt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-secondary">
+                    <span>Open Volume I</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </div>
+              </button>
 
-                    <div>
-                      <h2 className="font-serif text-2xl text-foreground">
-                        I&apos;m a Recruiter
-                      </h2>
-                      <p className="mt-1 text-xs leading-relaxed text-muted">
-                        Direct path to AI/ML projects, SciAstra experience,
-                        peer-reviewed technical papers, toolkit &amp; CV.
-                      </p>
+              {/* Reader's / General Edition */}
+              <button
+                type="button"
+                onClick={() => onSelect("reader")}
+                className="group flex flex-col overflow-hidden rounded-[4px] border border-border-strong bg-surface text-left transition-colors hover:border-accent hover:bg-surface-hover cursor-pointer"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-[#e8e1d5]">
+                  <Image
+                    src={withBasePath("/images/sr-general.jpg")}
+                    alt="Siddharth Rana — Reader's Edition portrait"
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 100vw, 420px"
+                    className="object-cover object-[72%_24%] transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <div className="mb-2 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+                      <BookOpen className="h-3 w-3" />
+                      Reader&apos;s Edition
                     </div>
+                    <h2 className="font-serif text-2xl text-foreground">
+                      I&apos;m Here to Know You
+                    </h2>
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                      How it started, philosophies, my finished 2nd book{" "}
+                      <em>Almost Real</em>, and my live journal of ideas.
+                    </p>
                   </div>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-border pt-3 text-xs font-medium text-secondary">
-                    <span>Open Technical Edition</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <div className="mt-4 flex items-center justify-between border-t border-border pt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
+                    <span>Open Volume II</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </div>
-                </button>
-
-                {/* General Reader Edition */}
-                <button
-                  type="button"
-                  onClick={() => onSelect("reader")}
-                  className="group flex flex-col justify-between rounded-2xl border border-border-strong bg-surface p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-surface-hover cursor-pointer"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                        <BookOpen className="h-5 w-5" />
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-                        Edition II
-                      </span>
-                    </div>
-
-                    <div>
-                      <h2 className="font-serif text-2xl text-foreground">
-                        I&apos;m Here to Know You
-                      </h2>
-                      <p className="mt-1 text-xs leading-relaxed text-muted">
-                        Origin story, philosophies, my 2nd book{" "}
-                        <em>Almost Real</em>, and my live journal of ideas &amp;
-                        notes.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-border pt-3 text-xs font-medium text-accent">
-                    <span>Open Reader&apos;s Edition</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </button>
-              </div>
+                </div>
+              </button>
             </div>
           </div>
         </div>
       </motion.main>
 
       {/* Quiet footer */}
-      <div className="mx-auto w-full max-w-5xl text-center font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
+      <div className="mx-auto w-full max-w-5xl text-center font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--nav-muted)]">
         {PROFILE.location} · Author · AI / ML · Data Analytics
       </div>
     </div>

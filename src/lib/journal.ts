@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { withBasePath } from "./assetPath";
 
 export type JournalCategory =
   | "Book Update"
@@ -74,8 +75,9 @@ function markdownToHtml(markdown: string): string {
     const imgMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
     if (imgMatch) {
       const [, alt, src] = imgMatch;
+      const resolvedSrc = withBasePath(src);
       blocks.push(
-        `<figure class="my-6 overflow-hidden rounded-xl border border-border bg-surface p-2"><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" class="w-full rounded-lg object-cover" />${
+        `<figure class="my-6 overflow-hidden rounded-xl border border-border bg-surface p-2"><img src="${escapeHtml(resolvedSrc)}" alt="${escapeHtml(alt)}" class="w-full rounded-lg object-cover" />${
           alt
             ? `<figcaption class="px-2 pt-2 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">${escapeHtml(alt)}</figcaption>`
             : ""
@@ -200,7 +202,7 @@ export function getAllJournalPosts(): JournalPost[] {
       category: (meta.category as JournalCategory) || "Idea & Hypothesis",
       excerpt: meta.excerpt || "",
       readTime: meta.readTime || computedReadTime,
-      image: meta.image || undefined,
+      image: meta.image ? withBasePath(meta.image) : undefined,
       imageCaption: meta.imageCaption || undefined,
       contentHtml: markdownToHtml(body),
     };
