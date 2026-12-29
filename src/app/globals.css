@@ -1,26 +1,196 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* -------------------------------------------------------------------------- */
+/*              LIGHT — "Warm Cotton Press" (Editorial Default)               */
+/* -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  --desk: #dcd3c4;
+  --desk-accent: rgba(139, 58, 43, 0.08);
+  --bg: #f7f2e8;
+  --surface: #efe9dc;
+  --surface-hover: #e7dfd0;
+  --border: rgba(34, 26, 18, 0.11);
+  --border-strong: rgba(34, 26, 18, 0.22);
+  --fg: #1d1a16;
+  --fg-muted: #585046;
+  --fg-subtle: #7c7266;
+  --accent: #8b3a2b; /* Bookbinder terracotta oxblood */
+  --accent-soft: rgba(139, 58, 43, 0.1);
+  --accent-contrast: #faf6ee;
+  --secondary: #2e594d; /* Library forest green */
+  --secondary-soft: rgba(46, 89, 77, 0.11);
+  --nav-bg: rgba(247, 242, 232, 0.88);
+  --gutter: rgba(58, 42, 24, 0.14);
+  --page-edge: rgba(255, 252, 245, 0.85);
+  --stack-1: #ede5d6;
+  --stack-2: #e2d8c6;
+  --book-shadow:
+    0 26px 70px -22px rgba(45, 32, 16, 0.34),
+    0 4px 12px rgba(45, 32, 16, 0.08),
+    0 0 0 1px rgba(34, 26, 18, 0.12);
+}
+
+/* -------------------------------------------------------------------------- */
+/*              DARK — "Midnight Study" (Warm Walnut & Copper)                */
+/* -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --desk: #14110f;
+  --desk-accent: rgba(212, 132, 90, 0.09);
+  --bg: #1d1916;
+  --surface: #26211d;
+  --surface-hover: #2f2823;
+  --border: rgba(244, 234, 218, 0.09);
+  --border-strong: rgba(244, 234, 218, 0.18);
+  --fg: #f0e9dd;
+  --fg-muted: #b0a597;
+  --fg-subtle: #827769;
+  --accent: #d88b62; /* Warm burnished terracotta copper */
+  --accent-soft: rgba(216, 139, 98, 0.14);
+  --accent-contrast: #161210;
+  --secondary: #74b5a1; /* Muted sage verdigris */
+  --secondary-soft: rgba(116, 181, 161, 0.14);
+  --nav-bg: rgba(29, 25, 22, 0.88);
+  --gutter: rgba(0, 0, 0, 0.48);
+  --page-edge: rgba(255, 240, 220, 0.05);
+  --stack-1: #241f1b;
+  --stack-2: #191512;
+  --book-shadow:
+    0 32px 90px -20px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(244, 234, 218, 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-desk: var(--desk);
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+
+  --font-sans: var(--font-sans-body), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: var(--desk);
+  color: var(--fg);
+  font-family: var(--font-sans-body), system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Tactile reading desk with warm ambient vignette */
+.desk-surface {
+  background-color: var(--desk);
+  background-image:
+    radial-gradient(ellipse 75% 50% at 50% 0%, var(--desk-accent), transparent 70%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Fine paper grain on the open book spread */
+.book-stage {
+  perspective: 1900px;
+}
+
+.book-frame {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.025'/%3E%3C/svg%3E");
+  box-shadow: var(--book-shadow);
+  position: relative;
+}
+
+/* Subtle stacked page edges simulating real paper thickness */
+.book-frame::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -6px;
+  height: 6px;
+  border-radius: 0 0 10px 10px;
+  background: var(--stack-1);
+  border: 1px solid var(--border);
+  border-top: none;
+  z-index: -1;
+}
+
+.book-frame::before {
+  content: "";
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: -11px;
+  height: 5px;
+  border-radius: 0 0 10px 10px;
+  background: var(--stack-2);
+  border: 1px solid var(--border);
+  border-top: none;
+  z-index: -2;
+}
+
+/* Subtle center spine shadow on wide spreads */
+@media (min-width: 1024px) {
+  .book-spine-shadow {
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      transparent 47.4%,
+      var(--gutter) 50%,
+      var(--page-edge) 50.6%,
+      transparent 53.2%,
+      transparent 100%
+    );
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.book-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.book-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.book-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.book-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+
+.toc-leader {
+  flex: 1 1 auto;
+  border-bottom: 1px dotted var(--border-strong);
+  margin: 0 0.75rem;
+  transform: translateY(-4px);
+}
+
+/* Adaptive full-color technology icons for both Light & Dark themes */
+[data-theme="light"] .tech-badge-icon {
+  background-color: var(--tb-bg-light);
+  color: var(--tb-fg-light);
+}
+
+[data-theme="dark"] .tech-badge-icon {
+  background-color: var(--tb-bg-dark);
+  color: var(--tb-fg-dark);
 }
